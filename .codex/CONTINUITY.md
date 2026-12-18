@@ -1,6 +1,6 @@
 # Project Continuity Checkpoint
 
-- Updated: 2026-12-18 09:59 IST
+- Updated: 2026-12-18 10:00 IST
 - Project directory: `/Users/agng/chatgpt-billing`
 - Last profile: `codex-agng`
 
@@ -20,7 +20,7 @@ Update the existing public site with demo customer Benjamin Gurung, masked demo 
 - Enabled Pages and published to `https://gngashis.github.io/chatgpt-billing/`.
 
 ## Outstanding requirements
-- Commit and push the current website and README edits, then confirm GitHub Pages redeployment succeeds.
+- Save and push the final verification details in this checkpoint.
 
 ## Modified files
 - `index.html` — customer, fictional plan and benefit, prominent disclaimer.
@@ -33,12 +33,12 @@ Git repository initialized on `main`; public origin is `https://github.com/Gngas
 
 ## Verification results
 - Prior browser checks covered both local simulated payment flows.
-- Previous Pages workflows `50224544467`, `50224688494`, and `50224785895` succeeded.
-- Prior public site check verified published title, disclaimer, price/duration, and both simulation controls.
+- Pages workflow `50225090570` succeeded after the personalized site update.
+- Public site response verified exact disclaimer, Benjamin Gurung, masked email, fictional price and duration, fictional benefit, and simulation label after deployment.
 - Local browser check verified new disclaimer, customer, price, promotional text, and no horizontal overflow at desktop and mobile viewport widths. JavaScript syntax check passed.
 
 ## Current blockers
 - None known.
 
 ## Next executable operation
-After pushing, inspect the new GitHub Actions Pages run and verify the public page displays the new customer and fictional offer.
+Commit and push this checkpoint update, then verify its GitHub Pages workflow succeeds.
