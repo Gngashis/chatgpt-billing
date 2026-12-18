@@ -18,8 +18,13 @@ input::placeholder{color:var(--muted)}
 input.error{border-color:var(--red);animation:shake 400ms ease}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 input.error:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
-.container{max-width:480px;width:100%;margin:0 auto;padding:0 24px}
+.container{max-width:880px;width:100%;margin:0 auto;padding:0 24px}
 .header{text-align:center;padding:32px 0 24px}
+.official-warning{margin:0 0 20px;padding:13px 16px;border:1px solid #dc2626;border-radius:var(--radius);background:#fff5f5;color:#8f1515;font-size:14px;font-weight:750;text-align:center}
+.customer-card{display:flex;align-items:center;gap:13px;padding:16px;margin-bottom:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)}
+.customer-avatar{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#efefef;color:#333;font-weight:700}
+.customer-copy{min-width:0}.customer-label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.customer-name{display:block;font-weight:650}.customer-email{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.benefit-note{margin-top:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--green-bg);color:var(--green);font-size:13px;font-weight:550}
 .swirl{width:48px;height:48px;margin:0 auto 16px}
 .swirl path{stroke:var(--accent);stroke-width:2;fill:none}
 h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em}
@@ -94,8 +99,10 @@ h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em}
 <path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8zm0 14c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"/>
 </svg>
 <h1>Upgrade your plan</h1>
-<p class="subline">Unofficial payment simulation · no real subscription or payment</p>
+<p class="subline">Fictional subscription preview · no real subscription or payment</p>
 </header>
+
+<div class="official-warning" role="note">Unofficial Payment Simulation — Not affiliated with OpenAI.</div>
 
 <div class="urgency" role="status" aria-live="polite">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -107,18 +114,22 @@ h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em}
 
 <div class="layout">
 <div class="plans">
+<section class="customer-card" aria-label="Demo customer">
+<div class="customer-avatar" aria-hidden="true">BG</div>
+<div class="customer-copy"><span class="customer-label">Demo customer</span><span class="customer-name">Benjamin Gurung</span><span class="customer-email">bej***@gmail.com</span></div>
+</section>
 <article class="plan selected" data-plan="plus" data-price="2999" data-period="for 3 months" data-badge="LIMITED OFFER">
 <input type="radio" name="plan" value="plus" checked>
 <div class="plan-header">
 <span class="plan-name">Plus</span>
-<span class="badge">LIMITED OFFER</span>
+<span class="badge">FICTIONAL DEMO</span>
 </div>
 <div class="plan-price">
 <span class="price-main">₹2,999</span>
 <span class="price-period">for 3 months</span>
 
 </div>
-<p class="plan-desc">Best value for individuals</p>
+<p class="plan-desc">Fictional demo price · no charge</p><div class="benefit-note"><strong>Promotional simulation:</strong> Includes one additional month of complimentary access for another demo user. Fictional benefit only; no access is granted.</div>
 </article>
 
 <article class="plan" data-plan="pro" data-price="17499" data-period="per month">
@@ -147,10 +158,10 @@ h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em}
 </div>
 
 <div class="form-section">
-<div class="demo-notice">UNOFFICIAL SIMULATION ONLY · Fictional pricing and payment examples. No payment details are collected, stored, or transmitted.</div>
+<div class="demo-notice">SIMULATION ONLY · All prices and promotional benefits are fictional. No payment information is collected, stored, or transmitted.</div>
 <section class="payment-panel" aria-labelledby="card-demo-heading">
 <h2 id="card-demo-heading">Demo card payment</h2>
-<p>Sample details for display only. These are not entered or sent anywhere.</p>
+<p>Sample details for display only. These are not entered or sent anywhere. No transaction occurs.</p>
 <div class="demo-card" aria-label="Non-editable fictional sample card details">
 <span>Card number</span><span>4242 4242 4242 4242</span>
 <span>Name</span><span>DEMO USER</span>

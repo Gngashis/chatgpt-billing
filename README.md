@@ -3,7 +3,7 @@
 Repository: https://github.com/Gngashis/chatgpt-billing  
 Live website: https://gngashis.github.io/chatgpt-billing/
 
-An unofficial, static front-end payment simulation. It is not affiliated with or endorsed by OpenAI. Prices and payment results are fictional; it cannot create a subscription, collect or store payment details, or transfer money.
+An unofficial, static front-end payment simulation. It prominently states: “Unofficial Payment Simulation — Not affiliated with OpenAI.” It is not affiliated with or endorsed by OpenAI. The displayed demo customer is Benjamin Gurung with a masked sample email. The Plus price of ₹2,999 for 3 months and the one-month complimentary-access offer for another demo user are fictional simulations. Prices and payment results are fictional; it cannot create a subscription, collect or store real payment details, or transfer money.
 
 ## Edit the site
 
