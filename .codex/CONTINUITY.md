@@ -1,6 +1,6 @@
 # Project Continuity Checkpoint
 
-- Updated: 2026-12-18 10:00 UTC
+- Updated: 2026-12-18 09:57 IST
 - Project directory: `/Users/agng/chatgpt-billing`
 - Last profile: `codex-agng`
 
@@ -31,11 +31,11 @@ Git repository initialized on `main`; public origin is `https://github.com/Gngas
 
 ## Verification results
 - Prior browser checks covered both local simulated payment flows.
-- Successful Pages workflow run `50224544467`; deploy job completed successfully.
+- Successful Pages workflow runs `50224544467` and `50224688494`; deployment on the final pushed source completed successfully.
 - Visited the public website and verified title, unofficial notice, price/duration and both payment simulation buttons.
 
 ## Current blockers
 - None known.
 
 ## Next executable operation
-Commit and push the final README/checkpoint URL update, then confirm its Pages workflow run succeeds.
+For a future edit, update `index.html`, commit to `main`, push, and verify the GitHub Pages workflow.
