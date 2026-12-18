@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upgrade your plan — ChatGPT</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#6b6b6b;--border:#e5e5e5;--accent:#000000;--accent-hover:#333;--amber:#f59e0b;--amber-bg:#fffbeb;--amber-border:#fcd34d;--red:#dc2626;--red-bg:#fef2f2;--green:#16a34a;--green-bg:#f0fdf4;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);--radius:12px;--radius-sm:8px;--transition:150ms ease}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--fg:#f5f5f5;--muted:#9ca3af;--border:#2a2a2a;--accent:#ffffff;--accent-hover:#e5e5e5;--amber:#fbbf24;--amber-bg:#3d2e00;--amber-border:#f59e0b;--red:#ef4444;--red-bg:#450a0a;--green:#22c55e;--green-bg:#052e16;--shadow:0 1px 3px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2)}}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+input{font:inherit;color:inherit;background:transparent;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;width:100%;font-size:16px;transition:border-color var(--transition),box-shadow var(--transition)}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+input::placeholder{color:var(--muted)}
+input.error{border-color:var(--red);animation:shake 400ms ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+input.error:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+.container{max-width:480px;width:100%;margin:0 auto;padding:0 24px}
+.header{text-align:center;padding:32px 0 24px}
+.swirl{width:48px;height:48px;margin:0 auto 16px}
+.swirl path{stroke:var(--accent);stroke-width:2;fill:none}
+h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.subline{margin:0;color:var(--muted);font-size:16px}
+.urgency{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--radius);padding:12px 16px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-size:14px;font-weight:500}
+.urgency svg{width:18px;height:18px;flex-shrink:0}
+.urgency-text{display:flex;flex-direction:column;gap:2px}
+.urgency-main{color:var(--accent)}
+.urgency-sub{color:var(--muted);font-weight:400;font-size:13px}
+.plans{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+@media (min-width:768px){.layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.plans{margin-bottom:0}.form-section{position:sticky;top:24px}}
+.plan{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:border-color var(--transition),box-shadow var(--transition);background:var(--bg)}
+.plan:hover{border-color:var(--accent)}
+.plan.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.plan-name{font-size:18px;font-weight:600}
+.badge{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.plan-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-main{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.price-period{color:var(--muted);font-size:14px;font-weight:400}
+.price-strike{color:var(--muted);font-size:16px;text-decoration:line-through;font-weight:400}
+.plan-desc{margin:0;color:var(--muted);font-size:14px}
+.form-section{margin-top:8px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;margin-bottom:6px;font-size:14px;font-weight:500}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-btn{width:100%;background:var(--accent);color:var(--bg);font-weight:600;font-size:16px;padding:16px;border-radius:var(--radius);margin-top:8px;transition:background var(--transition),transform var(--transition);display:flex;align-items:center;justify-content:center;gap:10px}
+.submit-btn:hover:not(:disabled){background:var(--accent-hover)}
+.submit-btn:active:not(:disabled){transform:scale(0.98)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.spinner{width:20px;height:20px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:spin 600ms linear infinite;display:none}
+.submit-btn.loading .spinner{display:block}
+.submit-btn.loading .btn-text{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.powered{text-align:center;margin-top:12px;font-size:12px;color:var(--muted)}
+.security{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:13px;color:var(--muted)}
+.security svg{width:16px;height:16px;color:var(--green);flex-shrink:0}
+.success{text-align:center;padding:48px 24px;display:none;animation:fadeIn 300ms ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.success.show{display:block}
+.success-icon{width:64px;height:64px;margin:0 auto 24px}
+.success-icon circle{stroke:var(--green);stroke-width:4;fill:none;stroke-dasharray:166;stroke-dashoffset:166;animation:drawCircle 600ms ease forwards}
+.success-icon path{stroke:var(--green);stroke-width:4;fill:none;stroke-dasharray:48;stroke-dashoffset:48;animation:drawCheck 400ms ease 300ms forwards}
+@keyframes drawCircle{to{stroke-dashoffset:0}}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+.success h2{margin:0 0 8px;font-size:24px;font-weight:600}
+.success p{margin:0 0 24px;color:var(--muted);font-size:16px}
+.success-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--bg);font-weight:600;font-size:16px;padding:14px 28px;border-radius:var(--radius);transition:background var(--transition)}
+.success-btn:hover{background:var(--accent-hover)}
+.demo-notice{margin:0 0 16px;padding:12px 14px;border:1px solid var(--amber-border);border-radius:var(--radius-sm);background:var(--amber-bg);color:var(--fg);font-size:14px;text-align:center}
+.payment-panel{border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;background:var(--bg)}
+.payment-panel h2{font-size:17px;margin:0 0 5px}.payment-panel p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.demo-card{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:12px;background:color-mix(in srgb,var(--border) 28%,var(--bg));border-radius:var(--radius-sm);font-size:13px;margin-bottom:12px}
+.demo-card span:nth-child(odd){color:var(--muted)}.demo-card span:nth-child(even){font-weight:600;text-align:right;user-select:all}
+.payment-action{width:100%;padding:13px 14px;background:var(--accent);color:var(--bg);font-weight:600;border-radius:var(--radius-sm)}
+.payment-action:hover:not(:disabled){background:var(--accent-hover)}.payment-action:disabled{opacity:.6;cursor:wait}
+.flow-result{margin:12px 0 0!important;color:var(--green)!important;font-weight:600;min-height:0}.flow-result:empty{display:none}
+.qr-modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.52)}
+.qr-modal.open{display:flex}.qr-dialog{width:min(100%,360px);padding:22px;background:var(--bg);color:var(--fg);border-radius:16px;text-align:center;box-shadow:var(--shadow)}
+.qr-dialog h2{font-size:20px;margin:0 0 6px}.qr-dialog p{font-size:13px;color:var(--muted);margin:0 0 12px}.qr-image{display:block;width:min(100%,248px);height:auto;margin:12px auto;background:#fff;image-rendering:pixelated}
+.qr-text{font-size:11px!important;overflow-wrap:anywhere}.qr-close{display:block;margin:14px auto 0;color:var(--muted);text-decoration:underline;font-size:13px}
+.processing{display:none;align-items:center;justify-content:center;gap:10px;margin:12px 0;color:var(--muted);font-size:13px}.processing.active{display:flex}.processing-spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 700ms linear infinite}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+<svg class="swirl" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M24 4c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20zm0 36c-8.837 0-16-7.163-16-16S15.163 8 24 8s16 7.163 16 16-7.163 16-16 16z"/>
+<path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8zm0 14c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"/>
+</svg>
+<h1>Upgrade your plan</h1>
+<p class="subline">Unofficial payment simulation · no real subscription or payment</p>
+</header>
+
+<div class="urgency" role="status" aria-live="polite">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<div class="urgency-text">
+<span class="urgency-main" id="countdown">Offer ends in 04:00:00</span>
+<span class="urgency-sub" id="price-note">Fictional demo pricing · no payment is taken</span>
+</div>
+</div>
+
+<div class="layout">
+<div class="plans">
+<article class="plan selected" data-plan="plus" data-price="2999" data-period="for 3 months" data-badge="LIMITED OFFER">
+<input type="radio" name="plan" value="plus" checked>
+<div class="plan-header">
+<span class="plan-name">Plus</span>
+<span class="badge">LIMITED OFFER</span>
+</div>
+<div class="plan-price">
+<span class="price-main">₹2,999</span>
+<span class="price-period">for 3 months</span>
+
+</div>
+<p class="plan-desc">Best value for individuals</p>
+</article>
+
+<article class="plan" data-plan="pro" data-price="17499" data-period="per month">
+<input type="radio" name="plan" value="pro">
+<div class="plan-header">
+<span class="plan-name">Pro</span>
+</div>
+<div class="plan-price">
+<span class="price-main">₹17,499</span>
+<span class="price-period">per month</span>
+</div>
+<p class="plan-desc">For power users and professionals</p>
+</article>
+
+<article class="plan" data-plan="business" data-price="2499" data-period="per user / month">
+<input type="radio" name="plan" value="business">
+<div class="plan-header">
+<span class="plan-name">Business</span>
+</div>
+<div class="plan-price">
+<span class="price-main">₹2,499</span>
+<span class="price-period">per user / month</span>
+</div>
+<p class="plan-desc">For teams and organizations</p>
+</article>
+</div>
+
+<div class="form-section">
+<div class="demo-notice">UNOFFICIAL SIMULATION ONLY · Fictional pricing and payment examples. No payment details are collected, stored, or transmitted.</div>
+<section class="payment-panel" aria-labelledby="card-demo-heading">
+<h2 id="card-demo-heading">Demo card payment</h2>
+<p>Sample details for display only. These are not entered or sent anywhere.</p>
+<div class="demo-card" aria-label="Non-editable fictional sample card details">
+<span>Card number</span><span>4242 4242 4242 4242</span>
+<span>Name</span><span>DEMO USER</span>
+<span>Expiry</span><span>12/30</span>
+<span>Security code</span><span>123</span>
+</div>
+<button type="button" class="payment-action" id="simulate-card">Simulate Card Payment</button>
+<p class="flow-result" id="card-result" role="status" aria-live="polite"></p>
+</section>
+<section class="payment-panel" aria-labelledby="qr-demo-heading">
+<h2 id="qr-demo-heading">Demo QR payment</h2>
+<p>Creates a local QR code containing harmless demo text only.</p>
+<button type="button" class="payment-action" id="generate-qr">Generate Demo QR Code</button>
+</section>
+</div>
+
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title" aria-hidden="true">
+<div class="qr-dialog">
+<h2 id="qr-title">Demo QR simulation</h2>
+<p>This QR contains no payment address and cannot transfer money.</p>
+<svg class="qr-image" id="qr-image" viewBox="0 0 31 31" role="img" aria-label="QR code with harmless demo text" shape-rendering="crispEdges"></svg>
+<p class="qr-text">DEMO PAYMENT ONLY - NOT A REAL PAYMENT ADDRESS</p>
+<button type="button" class="payment-action" id="simulate-qr-pay">Simulate Pay</button>
+<div class="processing" id="qr-processing" role="status" aria-live="polite"><span class="processing-spinner" aria-hidden="true"></span><span>Simulating payment…</span></div>
+<p class="flow-result" id="qr-result" role="status" aria-live="polite"></p>
+<button type="button" class="qr-close" id="close-qr">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+const COUNTDOWN_KEY = 'chatgpt_countdown_end';
+const DURATION = 4 * 60 * 60 * 1000;
+let countdownEnd = parseInt(localStorage.getItem(COUNTDOWN_KEY), 10);
+if (!countdownEnd || countdownEnd < Date.now()) {
+  countdownEnd = Date.now() + DURATION;
+  localStorage.setItem(COUNTDOWN_KEY, countdownEnd.toString());
+}
+const countdownEl = document.getElementById('countdown');
+function formatTime(ms){
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+  const s = String(totalSec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+function tick(){
+  const now = Date.now();
+  const remaining = countdownEnd - now;
+  if (remaining <= 0) {
+    countdownEnd = now + DURATION;
+    localStorage.setItem(COUNTDOWN_KEY, countdownEnd.toString());
+    countdownEl.textContent = 'Demo offer extended';
+    return;
+  }
+  countdownEl.textContent = `Offer ends in ${formatTime(remaining)}`;
+}
+tick();
+setInterval(tick, 1000);
+})();
+
+const plans = document.querySelectorAll('.plan');
+const planInputs = document.querySelectorAll('.plan input[type="radio"]');
+plans.forEach(plan => {
+  plan.addEventListener('click', () => {
+    planInputs.forEach(input => input.checked = false);
+    plan.querySelector('input').checked = true;
+    plans.forEach(item => item.classList.remove('selected'));
+    plan.classList.add('selected');
+  });
+});
+
+const cardButton = document.getElementById('simulate-card');
+cardButton.addEventListener('click', () => {
+  cardButton.disabled = true;
+  document.getElementById('card-result').textContent = 'Demo card payment successful — no money charged.';
+});
+
+const QR_ROWS = ['0000000000000000000000000000000', '0111111100100110011001011111110', '0100000100110011100110010000010', '0101110100011110011111010111010', '0101110100100011101111010111010', '0101110100100111010101010111010', '0100000101011111001110010000010', '0111111101010101010101011111110', '0000000000000001000111000000000', '0100101101000000101011101000000', '0001111011010001100111110111000', '0010111100001100010110111100010', '0101111011001001100100110001000', '0001110110110100010101000001100', '0000000010010000100010000011100', '0011010110001100110111011111100', '0101111010100111011010011010010', '0001010110101111101100001110100', '0010111000001100100111100011010', '0100010110011010011111000010110', '0000111011000010110011111011010', '0101101110101001010001111101110', '0000000001111110001111000101110', '0111111100000111001101010111000', '0100000101110010110001000110010', '0101110100111001000011111101110', '0101110101001011011110000110010', '0101110100111101100001001010010', '0100000100110100100011110010110', '0111111101011101110100100001000', '0000000000000000000000000000000'];
+const qrModal = document.getElementById('qr-modal');
+const qrSvg = document.getElementById('qr-image');
+document.getElementById('generate-qr').addEventListener('click', () => {
+  qrSvg.replaceChildren();
+  QR_ROWS.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '1') {
+        const cell = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        cell.setAttribute('x', x); cell.setAttribute('y', y);
+        cell.setAttribute('width', 1); cell.setAttribute('height', 1);
+        cell.setAttribute('fill', '#000'); qrSvg.appendChild(cell);
+      }
+    }
+  });
+  qrModal.classList.add('open');
+  qrModal.setAttribute('aria-hidden', 'false');
+  document.getElementById('simulate-qr-pay').focus();
+});
+const closeQr = () => {
+  qrModal.classList.remove('open');
+  qrModal.setAttribute('aria-hidden', 'true');
+};
+document.getElementById('close-qr').addEventListener('click', closeQr);
+qrModal.addEventListener('click', event => { if (event.target === qrModal) closeQr(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && qrModal.classList.contains('open')) closeQr(); });
+
+document.getElementById('simulate-qr-pay').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const processing = document.getElementById('qr-processing');
+  const result = document.getElementById('qr-result');
+  button.disabled = true;
+  button.textContent = 'Processing…';
+  processing.classList.add('active');
+  result.textContent = '';
+  window.setTimeout(() => {
+    processing.classList.remove('active');
+    result.textContent = 'Demo QR payment successful — no money transferred.';
+    button.textContent = 'Simulation complete';
+  }, 10000);
+});
+</script>
+</body>
+</html>

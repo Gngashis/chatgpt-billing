@@ -1,0 +1,27 @@
+# ChatGPT Billing Demo
+
+An unofficial, static front-end payment simulation. It is not affiliated with or endorsed by OpenAI. Prices and payment results are fictional; it cannot create a subscription, collect or store payment details, or transfer money.
+
+## Edit the site
+
+1. Open `index.html` in a text editor or an AI coding assistant such as Venice AI.
+2. Describe the change you want and ask the assistant to edit this single file.
+3. Keep the unofficial simulation labels visible. Do not add real card collection, payment processing, API keys, or data transmission.
+4. Preview locally by opening `index.html` in a browser. The card and QR flows are local simulations.
+
+## Redeploy
+
+The site is hosted free with GitHub Pages. Every push to `main` automatically deploys the latest `index.html`:
+
+```sh
+git add index.html
+git commit -m "Describe your change"
+git push origin main
+```
+
+GitHub Actions copies `index.html` into a temporary deployment folder and publishes it to Pages. Check the **Actions** tab in the repository for deployment status. The Pages site URL is shown in **Settings → Pages**.
+
+## Project files
+
+- `index.html` — all page markup, styles, and simulation code
+- `.github/workflows/deploy.yml` — automatic GitHub Pages deployment
