@@ -1,5 +1,8 @@
 # ChatGPT Billing Demo
 
+Repository: https://github.com/Gngashis/chatgpt-billing  
+Live website: https://gngashis.github.io/chatgpt-billing/
+
 An unofficial, static front-end payment simulation. It is not affiliated with or endorsed by OpenAI. Prices and payment results are fictional; it cannot create a subscription, collect or store payment details, or transfer money.
 
 ## Edit the site
@@ -19,7 +22,7 @@ git commit -m "Describe your change"
 git push origin main
 ```
 
-GitHub Actions copies `index.html` into a temporary deployment folder and publishes it to Pages. Check the **Actions** tab in the repository for deployment status. The Pages site URL is shown in **Settings → Pages**.
+GitHub Actions copies `index.html` into a temporary deployment folder and publishes it to Pages. Check the **Actions** tab in the repository for deployment status. The published website is https://gngashis.github.io/chatgpt-billing/.
 
 ## Project files
 

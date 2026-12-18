@@ -1,6 +1,6 @@
 # Project Continuity Checkpoint
 
-- Updated: 2026-12-18 15:30 Asia/Kolkata
+- Updated: 2026-12-18 10:00 UTC
 - Project directory: `/Users/agng/chatgpt-billing`
 - Last profile: `codex-agng`
 
@@ -12,12 +12,13 @@ Publish the repository and static website; make deploy automatic on source updat
 
 ## Completed implementation
 - Added an unofficial simulation disclaimer in the visible page header and payment notice.
-- Added README editing and redeployment instructions.
-- Added GitHub Actions workflow to publish only `index.html` to GitHub Pages on pushes to `main`.
+- Added README editing/redeployment instructions and repository/site URLs.
+- Added GitHub Actions workflow to publish only `index.html` to free GitHub Pages on pushes to `main`.
+- Created public repository `https://github.com/Gngashis/chatgpt-billing`.
+- Enabled Pages and published to `https://gngashis.github.io/chatgpt-billing/`.
 
 ## Outstanding requirements
-- Initialize git, commit and publish the source to GitHub.
-- Enable Pages if needed, verify the workflow and capture the public site URL.
+- Push the final README/checkpoint URL update and confirm the automatic deploy succeeds.
 
 ## Modified files
 - `index.html` — visible unofficial payment simulation label.
@@ -26,14 +27,15 @@ Publish the repository and static website; make deploy automatic on source updat
 - `.codex/CONTINUITY.md` — project checkpoint.
 
 ## Current implementation state
-No git repository initialized yet. GitHub CLI is authenticated as `Gngashis`; `Gngashis/chatgpt-billing` did not exist at inspection. Do not record credentials or tokens.
+Git repository initialized on `main`; public origin is `https://github.com/Gngashis/chatgpt-billing`. Pages uses GitHub Actions. Do not record credentials or tokens.
 
 ## Verification results
 - Prior browser checks covered both local simulated payment flows.
-- Deployment workflow has not yet run.
+- Successful Pages workflow run `50224544467`; deploy job completed successfully.
+- Visited the public website and verified title, unofficial notice, price/duration and both payment simulation buttons.
 
 ## Current blockers
 - None known.
 
 ## Next executable operation
-Initialize git on `main`, commit the site files, create the public repository, and push.
+Commit and push the final README/checkpoint URL update, then confirm its Pages workflow run succeeds.
